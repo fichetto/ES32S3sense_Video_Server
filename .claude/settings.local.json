@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(git checkout:*)",
+      "Bash(pio run:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: Add cat feeder system with weight detection and MQTT\n\nTransform ESP32-S3 camera server into intelligent cat feeder:\n- HX711 load cell support for weight-based cat identification\n- MQTT client for communication with Raspberry Pi controller\n- Local cat database cache with weight ranges\n- Automatic food dispensing via relay control\n- New web dashboard with real-time monitoring\n- Serial commands for testing (w=weight, t=tare, d=dispense)\n\nHardware pins: HX711 (GPIO 4,5), Relay (GPIO 6), LED (GPIO 21)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

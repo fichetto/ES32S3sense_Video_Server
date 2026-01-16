@@ -1,3 +1,39 @@
+// ============================================
+// TEST MINIMALE - Decommentare per test hardware
+// ============================================
+// #define MINIMAL_TEST  // Commenta questa linea per il codice completo
+
+// DEBUG: Disabilita componenti per trovare il problema
+// #define DISABLE_CAMERA    // Commenta per abilitare camera
+// #define DISABLE_HX711     // Commenta per abilitare bilancia
+
+#ifdef MINIMAL_TEST
+
+#include <Arduino.h>
+
+#define LED_PIN 21  // LED integrato su XIAO ESP32S3
+
+void setup() {
+    delay(3000);
+    Serial.begin(115200);
+    delay(1000);
+    Serial.println("\n\n=== TEST MINIMALE ESP32-S3 ===");
+    Serial.println("Se vedi questo, la scheda funziona!");
+    pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+    Serial.println("Blink...");
+    digitalWrite(LED_PIN, HIGH);
+    delay(500);
+    digitalWrite(LED_PIN, LOW);
+    delay(500);
+}
+
+#else
+// ============================================
+// CODICE COMPLETO CAT FEEDER
+// ============================================
 #include <WiFi.h>
 #include <WebServer.h>
 #include <DNSServer.h>
@@ -32,10 +68,13 @@
 // ============================
 // CONFIGURAZIONE PIN HX711 & RELAY
 // ============================
-#define HX711_DT_PIN    4
-#define HX711_SCK_PIN   5
-#define RELAY_PIN       6
-#define LED_STATUS_PIN  21
+// NOTA: GPIO 6-11 sono riservati per flash/PSRAM su ESP32-S3!
+// Usa solo pin disponibili sul XIAO ESP32S3 Sense:
+// GPIO 1, 2, 3, 4, 5, 43, 44 (dopo esclusione camera)
+#define HX711_DT_PIN    2    // D0 su XIAO
+#define HX711_SCK_PIN   3    // D1 su XIAO
+#define RELAY_PIN       1    // D2 su XIAO (era GPIO 6 - INVALIDO!)
+#define LED_STATUS_PIN  4    // D3 su XIAO
 
 // ============================
 // CONFIGURAZIONE BILANCIA
@@ -1389,31 +1428,55 @@ void handleNotFound() {
 // SETUP
 // ============================
 void setup() {
+    // Prima cosa: Serial con delay lungo per stabilizzazione USB CDC
+    delay(2000);  // Tempo per USB CDC
     Serial.begin(115200);
-    delay(300);
-    unsigned long t0 = millis();
-    while(!Serial && millis() - t0 < 2000) delay(10);
+    delay(1000);
+
+    Serial.println("\n\n*** BOOT START ***");
+    Serial.flush();
 
     Serial.println("\n========================================");
     Serial.println("   CAT FEEDER ESP32-S3 - Avvio");
     Serial.println("========================================");
+    Serial.flush();
 
     // GPIO setup
+    Serial.println("[1] GPIO setup...");
+    Serial.flush();
     pinMode(RELAY_PIN, OUTPUT);
     pinMode(LED_STATUS_PIN, OUTPUT);
     digitalWrite(RELAY_PIN, LOW);
     digitalWrite(LED_STATUS_PIN, LOW);
 
     // Carica configurazione
+    Serial.println("[2] Loading credentials...");
+    Serial.flush();
     loadCredentials();
 
     // Inizializza camera
+    #ifndef DISABLE_CAMERA
+    Serial.println("[3] Init camera...");
+    Serial.flush();
     if(!initCamera()) {
         Serial.println("ERRORE: Camera non inizializzata!");
     }
+    Serial.println("[3] Camera done");
+    Serial.flush();
+    #else
+    Serial.println("[3] Camera DISABILITATA");
+    #endif
 
     // Inizializza bilancia
+    #ifndef DISABLE_HX711
+    Serial.println("[4] Init scale...");
+    Serial.flush();
     initScale();
+    Serial.println("[4] Scale done");
+    Serial.flush();
+    #else
+    Serial.println("[4] HX711 DISABILITATO");
+    #endif
 
     // Connessione WiFi
     if(connectToWiFi()) {
@@ -1560,3 +1623,5 @@ void loop() {
         }
     }
 }
+
+#endif // MINIMAL_TEST

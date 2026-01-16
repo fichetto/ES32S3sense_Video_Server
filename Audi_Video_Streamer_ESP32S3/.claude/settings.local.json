@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe /c \"cd /d C:\\\\Users\\\\devel\\\\source\\\\repos\\\\ES32S3sense_Video_Server\\\\Audi_Video_Streamer_ESP32S3 && C:\\\\Users\\\\devel\\\\.platformio\\\\penv\\\\Scripts\\\\platformio.exe run --target upload -e seeed_xiao_esp32s3\":*)",
+      "Bash(cmd.exe /c \"C:\\\\Users\\\\devel\\\\.platformio\\\\penv\\\\Scripts\\\\platformio.exe run --target upload -e seeed_xiao_esp32s3 --project-dir C:\\\\Users\\\\devel\\\\source\\\\repos\\\\ES32S3sense_Video_Server\\\\Audi_Video_Streamer_ESP32S3\":*)"
+    ]
+  }
+}

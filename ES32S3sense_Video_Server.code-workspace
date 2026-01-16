@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "Audi_Video_Streamer_ESP32S3",
+			"path": "Audi_Video_Streamer_ESP32S3"
+		}
+	],
+	"settings": {}
+}
